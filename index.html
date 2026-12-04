@@ -103,6 +103,7 @@
   .phone-row input{ flex:1; min-width:0; }
   @media (max-width:420px){ .phone-row{ flex-direction:column; } .phone-row select{ flex:none; width:100%; } }
   textarea{ resize: vertical; min-height:60px; }
+  .phone-hint{ font-size:12px; color: var(--ink); opacity:.6; margin:6px 0 0; line-height:1.5; }
 
   .submit-btn{
     width:100%; font-family: var(--font-body); font-weight:700; font-size:15px;
@@ -218,9 +219,9 @@
   .slip-name{ font-weight:700; font-size:15px; }
   .slip-meta{ font-size:13px; color: var(--ink); opacity:.75; margin-top:2px; }
   .slip-note{ font-size:13px; margin-top:6px; font-style:italic; color: var(--teal); }
-  .slip-photo-link{ display:inline-block; margin-top:8px; }
-  .slip-wa-sent{ font-size:11px; color:#128C4A; font-weight:700; margin-top:6px; min-height:14px; }
+  .slip-photo-link{ display:inline-block; margin-top:8px; font-size:12px; color: var(--teal); cursor:pointer; }
   .slip-photo-link img{ max-height:70px; border-radius:6px; border:1px solid var(--line); display:block; }
+  .slip-wa-sent{ font-size:11px; color:#128C4A; font-weight:700; margin-top:6px; min-height:14px; }
   .slip-actions{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
   .chip-btn{
     font-family: var(--font-body); font-size:12px; font-weight:700; padding:6px 12px;
@@ -265,6 +266,7 @@
   .pin-actions button{ flex:1; font-family: var(--font-body); font-weight:700; font-size:14px; padding:10px; border-radius:6px; cursor:pointer; }
   .pin-cancel{ background:transparent; border:1.5px solid var(--line); color: var(--ink); }
   .pin-submit{ background: var(--teal); border:none; color: var(--cream); }
+  .pin-submit:disabled{ background:#9c9c94; cursor:not-allowed; }
   .pin-submit:focus-visible, .pin-cancel:focus-visible{ outline: 3px solid var(--gold); outline-offset:2px; }
   .pin-error{ color: var(--chili); font-size:12px; font-weight:600; min-height:16px; margin:-4px 0 8px; }
 
@@ -284,7 +286,7 @@
 
   footer.site-footer{ text-align:center; margin-top:40px; font-size:12px; opacity:.5; }
 
-  /* ---------- print summary (hidden on screen, shown only when printing) ---------- */
+  /* ---------- print summary ---------- */
   #print-summary{ display:none; }
   .print-header{ display:flex; justify-content:space-between; align-items:baseline; border-bottom:2px solid #000; padding-bottom:8px; margin-bottom:14px; }
   .print-header h2{ font-family: var(--font-display); font-size:20px; margin:0; }
@@ -313,7 +315,8 @@
 
   <header class="topbar">
     <div class="brand">
-      <img src="data:image/jpeg;base64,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" alt="Yak Yim Thai Kitchen logo">
+      <!-- ▼▼▼ LOGO: replace PASTE_LOGO_DATA_URI_HERE with the whole  data:image/jpeg;base64,...  string from your old index.html ▼▼▼ -->
+      <img src="PASTE_LOGO_DATA_URI_HERE" alt="Yak Yim Thai Kitchen logo" onerror="this.style.display='none'">
       <div>
         <h1>Yak Yim</h1>
         <p>Thai Kitchen<span class="branch">Taman Paramount Branch</span></p>
@@ -349,6 +352,7 @@
             <select id="f-country" aria-label="Country code"></select>
             <input type="tel" id="f-phone" name="phone" required autocomplete="tel" placeholder="0123456789">
           </div>
+          <p class="phone-hint" id="phone-hint"></p>
         </div>
 
         <div class="field-row">
@@ -461,7 +465,7 @@
     <p class="pin-error" id="pin-error" role="alert" aria-live="polite"></p>
     <div class="pin-actions">
       <button type="button" class="pin-cancel" id="pin-cancel">Cancel</button>
-      <button type="submit" class="pin-submit">Unlock</button>
+      <button type="submit" class="pin-submit" id="pin-submit">Unlock</button>
     </div>
   </form>
 </div>
@@ -484,7 +488,7 @@
       <input type="text" id="edit-name" required>
     </div>
     <div class="field">
-      <label for="edit-phone">Phone Number</label>
+      <label for="edit-phone">Phone Number (with country code, e.g. 60123456789)</label>
       <input type="tel" id="edit-phone" required>
     </div>
     <div class="field-row">
@@ -516,16 +520,12 @@
 <script>
 (function(){
   // =====================================================================
-  // CONFIG — paste your deployed Google Apps Script Web App URL here.
-  // It looks like: https://script.google.com/macros/s/AKfycb.../exec
-  // See README.md for the full setup steps.
+  // CONFIG — your deployed Google Apps Script Web App URL.
+  // NOTE: the owner PIN is no longer stored in this file. It is checked
+  // only by the server (OWNER_PIN in Code.gs).
   // =====================================================================
   const CONFIG = {
-    API_URL: 'https://script.google.com/macros/s/AKfycbznIOEVpfMq0oUwFRNknLaHZTW-sioN_hbMpZBPuIMChMuP5gnCIix7DNU7X0cJ7v-6jw/exec',
-    // Change this PIN before publishing the site. It only hides the dashboard
-    // from casual visitors — anyone who views the page source can read it,
-    // so don't rely on it to protect sensitive data. See README.md.
-    OWNER_PIN: '4512'
+    API_URL: 'https://script.google.com/macros/s/AKfycbznIOEVpfMq0oUwFRNknLaHZTW-sioN_hbMpZBPuIMChMuP5gnCIix7DNU7X0cJ7v-6jw/exec'
   };
   const isConfigured = CONFIG.API_URL && CONFIG.API_URL.indexOf('https://script.google.com') === 0;
   if(!isConfigured){
@@ -535,44 +535,44 @@
   // ---- business rules (mirrored client-side for instant feedback;
   // the Apps Script backend re-checks everything authoritatively) ----
   const SEATING_MINUTES = 120;
-  const MAX_GUESTS_CONCURRENT = 57; // total capacity: 13+9+7+(5x4)+(4x2) = 57
+  const MAX_GUESTS_CONCURRENT = 57;
   const MAX_PER_TABLE = 13;
-  // Must match CLOSED_WEEKDAYS in Code.gs. 0=Sunday, 1=Monday, ..., 6=Saturday.
-  const CLOSED_WEEKDAYS = [1]; // Monday
+  const CLOSED_WEEKDAYS = [1]; // Monday — must match Code.gs
 
-  // Countries customers can select when entering their phone number. Each
-  // entry's "pattern" validates the LOCAL number as typed (before the dial
-  // code is added), and "stripLeadingZero" controls whether a leading 0 is
-  // dropped when building the international number (e.g. Malaysia/Thailand/UK
-  // dial with a leading 0 locally, but it's dropped for the +dial-code form;
-  // Singapore/US numbers are dialled without a leading 0 to begin with).
-  // Add more entries here to support more countries.
+  // Countries for the phone field. "pattern" validates the LOCAL number as typed.
+  // Malaysia accepts 10 digits (0123456789) AND 11 digits (01112345678).
   const COUNTRIES = [
-    { code:'MY', label:'🇲🇾 Malaysia (+60)',        dial:'60', pattern:/^0\d{8,9}$/,   placeholder:'0123456789',   stripLeadingZero:true  },
-    { code:'SG', label:'🇸🇬 Singapore (+65)',       dial:'65', pattern:/^[3689]\d{7}$/, placeholder:'81234567',     stripLeadingZero:false },
-    { code:'TH', label:'🇹🇭 Thailand (+66)',        dial:'66', pattern:/^0\d{8,9}$/,   placeholder:'0812345678',   stripLeadingZero:true  },
-    { code:'US', label:'🇺🇸 United States (+1)',    dial:'1',  pattern:/^\d{10}$/,      placeholder:'2025550123',   stripLeadingZero:false },
-    { code:'GB', label:'🇬🇧 United Kingdom (+44)',  dial:'44', pattern:/^0\d{9,10}$/,  placeholder:'07911123456',  stripLeadingZero:true  }
+    { code:'MY', label:'🇲🇾 Malaysia (+60)',        dial:'60', pattern:/^0[1-9]\d{8,9}$/, placeholder:'0123456789',  hint:'10 or 11 digits, e.g. 0123456789 or 01112345678', stripLeadingZero:true  },
+    { code:'SG', label:'🇸🇬 Singapore (+65)',       dial:'65', pattern:/^[3689]\d{7}$/,   placeholder:'81234567',    hint:'', stripLeadingZero:false },
+    { code:'TH', label:'🇹🇭 Thailand (+66)',        dial:'66', pattern:/^0\d{8,9}$/,      placeholder:'0812345678',  hint:'', stripLeadingZero:true  },
+    { code:'US', label:'🇺🇸 United States (+1)',    dial:'1',  pattern:/^\d{10}$/,        placeholder:'2025550123',  hint:'', stripLeadingZero:false },
+    { code:'GB', label:'🇬🇧 United Kingdom (+44)',  dial:'44', pattern:/^0\d{9,10}$/,     placeholder:'07911123456', hint:'', stripLeadingZero:true  }
   ];
   function getCountry(code){
     return COUNTRIES.find(c=>c.code===code) || COUNTRIES[0];
   }
-  function isValidLocalPhone(countryCode, rawLocal){
-    const digits = (rawLocal||'').replace(/\D/g,'');
-    return getCountry(countryCode).pattern.test(digits);
+  // If the customer types +60123456789 / 60123456789 while a country is selected,
+  // convert it back to the local form (0123456789) before validating.
+  function normalizeLocalDigits(countryCode, rawLocal){
+    let digits = (rawLocal||'').replace(/\D/g,'');
+    const country = getCountry(countryCode);
+    if(country.stripLeadingZero && digits.startsWith(country.dial)){
+      const rest = digits.slice(country.dial.length);
+      if(rest && !rest.startsWith('0')) digits = '0' + rest;
+    }
+    return digits;
   }
-  // Combines a selected country with a locally-typed number into the full
-  // international number (digits only, no "+"), e.g. MY + "0123456789" -> "60123456789".
+  function isValidLocalPhone(countryCode, rawLocal){
+    return getCountry(countryCode).pattern.test(normalizeLocalDigits(countryCode, rawLocal));
+  }
+  // e.g. MY + "0123456789" -> "60123456789"; MY + "01112345678" -> "601112345678"
   function buildIntlPhone(countryCode, rawLocal){
     const country = getCountry(countryCode);
-    const digits = (rawLocal||'').replace(/\D/g,'');
+    const digits = normalizeLocalDigits(countryCode, rawLocal);
     const local = country.stripLeadingZero ? digits.replace(/^0/, '') : digits;
     return country.dial + local;
   }
 
-  // Restaurant is open continuously 11:00am–9:30pm; bookable slots are every
-  // 30 minutes across that whole window. Change OPEN_TIME/CLOSE_TIME here if
-  // opening hours change.
   const OPEN_TIME = '11:00';
   const CLOSE_TIME = '21:30';
   const SLOT_INTERVAL_MINUTES = 30;
@@ -628,25 +628,17 @@
     if(isNaN(d.getTime())) return '';
     return d.toLocaleString('en-US', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
   }
-  // Mirrors Code.gs's isClosedDate — uses Date.UTC so the weekday check never
-  // drifts with the visitor's local timezone.
   function isClosedDate(dateStr){
     const parts = dateStr.split('-').map(Number);
     if(parts.length !== 3) return false;
     const d = new Date(Date.UTC(parts[0], parts[1]-1, parts[2]));
     return CLOSED_WEEKDAYS.indexOf(d.getUTCDay()) !== -1;
   }
-  // "yyyy-MM-dd" strings compare the same lexicographically as chronologically.
-  // Recomputes "today" fresh each call (rather than reusing a stale variable)
-  // so this stays correct even if the tab is left open across midnight.
   function isPastDate(dateStr){
     return dateStr < localDateStr();
   }
 
   // ---- 3-hour advance booking rule (mirrors Code.gs) ----
-  // Uses the restaurant's own timezone (not the visitor's device clock) so
-  // the rule behaves the same for a customer abroad. Staff who enter the PIN
-  // can bypass it.
   const MIN_ADVANCE_MINUTES = 180;
   const RESTAURANT_TZ = 'Asia/Kuala_Lumpur';
   const TOO_SOON_MSG = 'Bookings within 3 hours of the reservation time cannot be made online. Please contact the restaurant directly.';
@@ -676,118 +668,117 @@
     div.textContent = str;
     return div.innerHTML;
   }
-  function photoUrl(fileId){
-    return CONFIG.API_URL + '?action=photo&id=' + encodeURIComponent(fileId) + '&pin=' + encodeURIComponent(CONFIG.OWNER_PIN);
-  }
-  function renderPhotoThumb(fileId){
-    const url = photoUrl(fileId);
-    return `<a class="slip-photo-link" href="${url}" target="_blank" rel="noopener" title="View full-size photo"><img src="${url}" alt="Attached photo" loading="lazy"></a>`;
-  }
-  // Used only by the staff Edit modal, where the phone field holds the full
-  // international number already (e.g. "60123456789") rather than a local
-  // number needing a country selector — so this just sanity-checks length.
+  // Staff edit form: phone is already a full international number.
+  // Malaysian numbers (60...) must be 11 or 12 digits in total.
   function isValidPhone(raw){
     const digits = String(raw||'').replace(/\D/g,'');
-    return /^\d{8,15}$/.test(digits);
+    if(!/^\d{8,15}$/.test(digits)) return false;
+    if(digits.indexOf('60') === 0) return /^60[1-9]\d{8,9}$/.test(digits);
+    return true;
   }
-  // Builds a wa.me "click to send" link, pre-filled with a confirmation
-  // message for staff to review and send from their own WhatsApp. No API,
-  // no approval needed — the staff member's own WhatsApp does the sending.
-  // b.phone is already a full international number (country dial code +
-  // local number, no leading 0) because that's what's stored at booking time.
-  // Coerced with String() because older rows may have had their Phone cell
-  // auto-converted to a Number by Google Sheets (which also drops leading
-  // zeros) — .replace() would otherwise throw on a non-string value.
   function whatsAppLink(b){
     const digits = String(b.phone || '').replace(/\D/g,'');
     const message = `Hi ${b.name}, your reservation at Yak Yim Thai Kitchen - Taman Paramount is confirmed for ${b.date} at ${b.time} for ${b.size} guest(s). Booking No. ${b.bookingNumber}. If you need to make any changes, please contact us directly.`;
     return 'https://wa.me/' + digits + '?text=' + encodeURIComponent(message);
   }
 
+  // ---- owner PIN: verified by the server, kept only for this browser tab ----
+  const PIN_KEY = 'yakyim_owner_pin';
+  function getPin(){ return sessionStorage.getItem(PIN_KEY) || ''; }
+  function isUnlocked(){ return !!getPin(); }
+
   // ---- API calls to the Google Apps Script backend ----
-  // full=true requests complete booking details (name, phone, note, photo) and
-  // requires the owner PIN. Leave it off (the default) for the customer-facing
-  // availability check, which only needs date/time/size/status — this keeps
-  // other customers' personal details out of that public response entirely.
+  async function post(payload){
+    const res = await fetch(CONFIG.API_URL, { method:'POST', body: JSON.stringify(payload) });
+    return await res.json();
+  }
+  function handleUnauthorized(data){
+    if(data && data.error === 'Unauthorized.'){
+      sessionStorage.removeItem(PIN_KEY);
+      activateTab(document.getElementById('tab-book'));
+      return true;
+    }
+    return false;
+  }
+
+  // full=false -> public GET (anonymous availability only).
+  // full=true  -> staff POST with PIN (names, phones, notes, photos).
   async function apiList(date, month, full){
     if(!isConfigured) return [];
     try{
-      let url = CONFIG.API_URL + '?action=list';
-      if(month) url += '&month=' + encodeURIComponent(month);
-      else if(date) url += '&date=' + encodeURIComponent(date);
-      if(full) url += '&pin=' + encodeURIComponent(CONFIG.OWNER_PIN);
-      const res = await fetch(url);
-      const data = await res.json();
+      let data;
+      if(full){
+        data = await post({ action:'list', pin:getPin(), date:date||'', month:month||'' });
+        if(handleUnauthorized(data)) return [];
+      } else {
+        let url = CONFIG.API_URL + '?action=list';
+        if(month) url += '&month=' + encodeURIComponent(month);
+        else if(date) url += '&date=' + encodeURIComponent(date);
+        const res = await fetch(url);
+        data = await res.json();
+      }
       return (data && data.ok) ? data.bookings : [];
     }catch(e){
       console.error('list error', e);
       return [];
     }
   }
+  async function apiVerifyPin(pin){
+    if(!isConfigured) return { ok:false, error:'This page is not connected to a Google Sheet yet.' };
+    try{ return await post({ action:'verifyPin', pin }); }
+    catch(e){ return { ok:false, error:'Could not reach the server. Please try again.' }; }
+  }
   async function apiCreate(payload){
     if(!isConfigured) return { ok:false, error:'This page is not connected to a Google Sheet yet.' };
-    try{
-      const res = await fetch(CONFIG.API_URL, {
-        method:'POST',
-        body: JSON.stringify(Object.assign({ action:'create' }, payload))
-      });
-      return await res.json();
-    }catch(e){
-      console.error('create error', e);
-      return { ok:false, error:'Could not reach the server. Please try again.' };
-    }
+    try{ return await post(Object.assign({ action:'create' }, payload)); }
+    catch(e){ console.error('create error', e); return { ok:false, error:'Could not reach the server. Please try again.' }; }
   }
   async function apiUpdateStatus(id, status){
     if(!isConfigured) return { ok:false };
     try{
-      const res = await fetch(CONFIG.API_URL, {
-        method:'POST',
-        body: JSON.stringify({ action:'updateStatus', id, status, pin: CONFIG.OWNER_PIN })
-      });
-      return await res.json();
-    }catch(e){
-      console.error('update error', e);
-      return { ok:false };
-    }
+      const data = await post({ action:'updateStatus', id, status, pin:getPin() });
+      handleUnauthorized(data);
+      return data;
+    }catch(e){ console.error('update error', e); return { ok:false }; }
   }
   async function apiUpdateBooking(id, fields){
     if(!isConfigured) return { ok:false, error:'This page is not connected to a Google Sheet yet.' };
     try{
-      const res = await fetch(CONFIG.API_URL, {
-        method:'POST',
-        body: JSON.stringify(Object.assign({ action:'updateBooking', id, pin: CONFIG.OWNER_PIN }, fields))
-      });
-      return await res.json();
-    }catch(e){
-      console.error('updateBooking error', e);
-      return { ok:false, error:'Could not reach the server. Please try again.' };
-    }
+      const data = await post(Object.assign({ action:'updateBooking', id, pin:getPin() }, fields));
+      handleUnauthorized(data);
+      return data;
+    }catch(e){ console.error('updateBooking error', e); return { ok:false, error:'Could not reach the server. Please try again.' }; }
   }
   async function apiMarkWhatsAppSent(id){
     if(!isConfigured) return { ok:false };
-    try{
-      const res = await fetch(CONFIG.API_URL, {
-        method:'POST',
-        body: JSON.stringify({ action:'markWhatsAppSent', id, pin: CONFIG.OWNER_PIN })
-      });
-      return await res.json();
-    }catch(e){
-      console.error('markWhatsAppSent error', e);
-      return { ok:false };
-    }
+    try{ return await post({ action:'markWhatsAppSent', id, pin:getPin() }); }
+    catch(e){ console.error('markWhatsAppSent error', e); return { ok:false }; }
+  }
+  async function apiGetPhoto(id){
+    try{ return await post({ action:'photo', id, pin:getPin() }); }
+    catch(e){ return { ok:false }; }
   }
   async function apiOcr(imageBase64, mimeType){
     if(!isConfigured) return { ok:false, error:'This page is not connected to a Google Sheet yet.' };
-    try{
-      const res = await fetch(CONFIG.API_URL, {
-        method:'POST',
-        body: JSON.stringify({ action:'ocr', imageBase64, mimeType })
-      });
-      return await res.json();
-    }catch(e){
-      console.error('ocr error', e);
-      return { ok:false, error:'Could not reach the server. Please try again.' };
-    }
+    try{ return await post({ action:'ocr', imageBase64, mimeType }); }
+    catch(e){ console.error('ocr error', e); return { ok:false, error:'Could not reach the server. Please try again.' }; }
+  }
+
+  // Photos are private. The dashboard fetches them with the PIN (POST) and
+  // shows them from memory — the PIN never appears in a URL.
+  function base64ToBlobUrl(b64, mime){
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes], { type: mime || 'image/jpeg' }));
+  }
+  function loadPhotoInto(container, fileId){
+    container.innerHTML = '<span class="slip-photo-link">Loading photo…</span>';
+    apiGetPhoto(fileId).then(r=>{
+      if(!r || !r.ok){ container.innerHTML = ''; return; }
+      const url = base64ToBlobUrl(r.data, r.mimeType);
+      container.innerHTML = `<a class="slip-photo-link" href="${url}" target="_blank" rel="noopener" title="View full-size photo"><img src="${url}" alt="Attached photo"></a>`;
+    });
   }
 
   // ---- tabs ----
@@ -797,11 +788,8 @@
   const pinInput = document.getElementById('pin-input');
   const pinError = document.getElementById('pin-error');
   const pinCancel = document.getElementById('pin-cancel');
-  const UNLOCK_KEY = 'yakyim_owner_unlocked';
+  const pinSubmit = document.getElementById('pin-submit');
 
-  function isUnlocked(){
-    return sessionStorage.getItem(UNLOCK_KEY) === '1';
-  }
   function activateTab(btn){
     tabBtns.forEach(b=>{ b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
     document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
@@ -832,14 +820,21 @@
     });
   });
 
-  pinForm.addEventListener('submit', (e)=>{
+  pinForm.addEventListener('submit', async (e)=>{
     e.preventDefault();
-    if(pinInput.value === CONFIG.OWNER_PIN){
-      sessionStorage.setItem(UNLOCK_KEY, '1');
+    const entered = pinInput.value;
+    if(!entered){ pinError.textContent = 'Please enter the PIN.'; return; }
+    pinSubmit.disabled = true;
+    pinSubmit.textContent = 'Checking…';
+    const result = await apiVerifyPin(entered);
+    pinSubmit.disabled = false;
+    pinSubmit.textContent = 'Unlock';
+    if(result && result.ok){
+      sessionStorage.setItem(PIN_KEY, entered);
       closePinModal();
       activateTab(document.getElementById('tab-dash'));
     } else {
-      pinError.textContent = 'Incorrect PIN. Please try again.';
+      pinError.textContent = (result && result.error) || 'Incorrect PIN. Please try again.';
       pinInput.value = '';
       pinInput.focus();
     }
@@ -848,7 +843,7 @@
   pinOverlay.addEventListener('click', (e)=>{ if(e.target === pinOverlay) closePinModal(); });
 
   document.getElementById('lock-btn').addEventListener('click', ()=>{
-    sessionStorage.removeItem(UNLOCK_KEY);
+    sessionStorage.removeItem(PIN_KEY);
     activateTab(document.getElementById('tab-book'));
   });
 
@@ -865,10 +860,6 @@
   dateInput.value = today;
   dateInput.min = today;
 
-  // Populates the Time dropdown for the current date selection. Every slot
-  // stays visible; slots that fall inside the 3-hour window are labelled
-  // "(contact restaurant)" so customers understand why they can't book them
-  // online. Choosing one reveals the Staff PIN field (staff can still book).
   function refreshTimeOptions(){
     const previousValue = timeSelect.value;
     timeSelect.innerHTML = '<option value="">— Select a time —</option>';
@@ -886,10 +877,14 @@
 
   const countrySelect = document.getElementById('f-country');
   const phoneInput = document.getElementById('f-phone');
+  const phoneHint = document.getElementById('phone-hint');
   COUNTRIES.forEach(c=>{ const o=document.createElement('option'); o.value=c.code; o.textContent=c.label; countrySelect.appendChild(o); });
   countrySelect.value = 'MY';
   function updatePhonePlaceholder(){
-    phoneInput.placeholder = getCountry(countrySelect.value).placeholder;
+    const c = getCountry(countrySelect.value);
+    phoneInput.placeholder = c.placeholder;
+    phoneHint.textContent = c.hint || '';
+    phoneHint.classList.toggle('hidden', !c.hint);
   }
   updatePhonePlaceholder();
   countrySelect.addEventListener('change', updatePhonePlaceholder);
@@ -900,13 +895,12 @@
   const staffPinField = document.getElementById('staff-pin-field');
   const staffPinInput = document.getElementById('f-staff-pin');
 
-  // The Staff PIN box appears when the party is over the table limit OR the
-  // chosen time is inside the 3-hour window.
   function toggleStaffPinField(){
     const size = parseInt(sizeInput.value, 10) || 0;
     const needsPin = size > MAX_PER_TABLE || isTooSoon(dateInput.value, timeSelect.value);
     staffPinField.classList.toggle('hidden', !needsPin);
     if(!needsPin) staffPinInput.value = '';
+    return needsPin;
   }
   sizeInput.addEventListener('input', toggleStaffPinField);
   toggleStaffPinField();
@@ -1071,19 +1065,19 @@
       return;
     }
     if(!isValidLocalPhone(phoneCountry, phoneLocal)){
-      formError.textContent = `Please enter a valid phone number for ${getCountry(phoneCountry).label} (e.g. ${getCountry(phoneCountry).placeholder}). This number is used to verify the booking.`;
+      const c = getCountry(phoneCountry);
+      formError.textContent = `Please enter a valid phone number for ${c.label} (e.g. ${c.placeholder}${phoneCountry==='MY' ? ' or 01112345678' : ''}). This number is used to verify the booking.`;
       return;
     }
     const phone = buildIntlPhone(phoneCountry, phoneLocal);
 
-    // Staff who enter the correct PIN can bypass the 3-hour rule and the
-    // party-size limit. The server re-checks this too.
-    const isStaff = staffPinInput.value === CONFIG.OWNER_PIN;
-    if(isTooSoon(date, time) && !isStaff){
+    // Staff PIN is verified by the SERVER. Here we only check it was entered.
+    const staffPin = staffPinInput.value;
+    if(isTooSoon(date, time) && !staffPin){
       formError.textContent = TOO_SOON_MSG;
       return;
     }
-    if(size > MAX_PER_TABLE && !isStaff){
+    if(size > MAX_PER_TABLE && !staffPin){
       formError.textContent = `Parties over ${MAX_PER_TABLE} need staff approval. Please contact the restaurant directly, or enter the staff PIN to book online.`;
       return;
     }
@@ -1093,7 +1087,7 @@
 
     const result = await apiCreate({
       name, phone, date, time, size, note,
-      staffPin: staffPinInput.value,
+      staffPin,
       imageBase64: currentPhotoBase64 || undefined,
       mimeType: currentPhotoBase64 ? currentPhotoMime : undefined
     });
@@ -1111,7 +1105,7 @@
     confirmationBox.innerHTML = `
       <div class="paper-ticket">
         <h4>Reservation Confirmed!</h4>
-        <p class="code">Confirmation code ${booking.id}</p>
+        <p class="code">Confirmation code ${escapeHtml(String(booking.id))}</p>
         <dl>
           <dt>Name</dt><dd>${escapeHtml(name)}</dd>
           <dt>Date</dt><dd>${fmtDateLabel(date)}</dd>
@@ -1124,6 +1118,8 @@
     `;
     confirmationBox.focus();
     form.reset();
+    countrySelect.value = 'MY';
+    updatePhonePlaceholder();
     dateInput.value = date;
     sizeInput.value = 2;
     timeSelect.value = '';
@@ -1158,14 +1154,17 @@
   let dashboardMode = 'day';
 
   function refreshDashboard(){
+    if(!isUnlocked()) return;
     if(dashboardMode === 'month') renderMonthlyStats(dMonth.value);
     else renderDashboard(dDate.value);
   }
 
   const printBtn = document.getElementById('print-btn');
+  const ticketRail = document.getElementById('ticket-rail');
+  const statCount = document.getElementById('stat-count');
+  const statGuests = document.getElementById('stat-guests');
+  const statCancelled = document.getElementById('stat-cancelled');
 
-  // Switches to Day mode showing a specific date — used both by the Day
-  // toggle button and by clicking a day row in the Month view's breakdown list.
   function switchToDayView(date){
     dashboardMode = 'day';
     modeDayBtn.classList.add('active');
@@ -1203,11 +1202,6 @@
   document.getElementById('refresh-btn').addEventListener('click', refreshDashboard);
   printBtn.addEventListener('click', ()=> printDaySummary(dDate.value));
 
-  const ticketRail = document.getElementById('ticket-rail');
-  const statCount = document.getElementById('stat-count');
-  const statGuests = document.getElementById('stat-guests');
-  const statCancelled = document.getElementById('stat-cancelled');
-
   async function renderMonthlyStats(month){
     labelCount.textContent = 'Bookings this month';
     labelGuests.textContent = 'Total guests this month';
@@ -1223,8 +1217,6 @@
     statGuests.textContent = active.reduce((sum,b)=> sum + (b.size||0), 0);
     statCancelled.textContent = all.filter(b=>b.status==='cancelled').length;
 
-    // Group bookings by date so each day can be shown as its own clickable
-    // row — clicking one jumps straight into Day view for that date.
     const byDate = {};
     all.forEach(b=>{
       if(!byDate[b.date]) byDate[b.date] = { bookings:0, guests:0, cancelled:0 };
@@ -1307,13 +1299,15 @@
         </div>
         <div class="slip-body">
           <div class="slip-name">${escapeHtml(b.name)} <span class="status-badge ${b.status}">${statusLabel}</span></div>
-          <div class="slip-meta">${b.size} guests · ${escapeHtml(b.phone)}</div>
+          <div class="slip-meta">${b.size} guests · ${escapeHtml(String(b.phone))}</div>
           ${b.note ? `<div class="slip-note">${escapeHtml(b.note)}</div>` : ''}
-          ${b.imageFileId ? renderPhotoThumb(b.imageFileId) : ''}
+          <div data-photo></div>
           <div class="slip-wa-sent" data-wa-sent>${b.whatsAppSentAt ? '✓ WhatsApp sent ' + fmtSentTime(b.whatsAppSentAt) : ''}</div>
           <div class="slip-actions" data-actions></div>
         </div>
       `;
+
+      if(b.imageFileId) loadPhotoInto(card.querySelector('[data-photo]'), b.imageFileId);
 
       const actions = card.querySelector('[data-actions]');
 
@@ -1330,11 +1324,6 @@
       waBtn.target = '_blank';
       waBtn.rel = 'noopener';
       waBtn.textContent = b.whatsAppSentAt ? '💬 Resend WhatsApp' : '💬 Send WhatsApp';
-      // Don't preventDefault here — the browser's own <a> navigation is what
-      // reliably hands off to the WhatsApp app on mobile. window.open() from
-      // script gets blocked by mobile browsers far more often than a real
-      // link click, so this listener only records the "sent" status
-      // alongside the navigation, never instead of it.
       waBtn.addEventListener('click', async ()=>{
         const result = await apiMarkWhatsAppSent(b.id);
         if(result && result.ok){
@@ -1420,7 +1409,7 @@
       return;
     }
     if(!isValidPhone(phone)){
-      editError.textContent = 'Please enter a valid 10-digit mobile number starting with 0 (e.g. 0812345678).';
+      editError.textContent = 'Please enter a valid phone number with country code (e.g. 60123456789 or 601112345678).';
       return;
     }
 
@@ -1465,7 +1454,7 @@
               <td>${b.time}</td>
               <td>${b.bookingNumber}</td>
               <td>${escapeHtml(b.name)}</td>
-              <td>${escapeHtml(b.phone)}</td>
+              <td>${escapeHtml(String(b.phone))}</td>
               <td>${b.size}</td>
               <td>${statusLabel}</td>
               <td>${escapeHtml(b.note || '-')}</td>
@@ -1496,7 +1485,6 @@
     printBtn.disabled = false;
     printBtn.textContent = 'Print / Save as PDF';
 
-    // Give the browser a tick to paint print-summary before opening the print dialog.
     setTimeout(()=> window.print(), 50);
   }
 
